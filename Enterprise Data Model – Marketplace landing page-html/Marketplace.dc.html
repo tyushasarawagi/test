@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Enterprise Data Model – Marketplace landing page</title>
+<link rel="stylesheet" href="./vendor/google-fonts/fonts.css">
+<script src="./vendor/open-from-disk.js" data-key="68432655-02f9-40cd-92ec-db9e9ace25a6" data-page="Marketplace.dc.html" onerror="if(location.protocol==='file:')document.addEventListener('DOMContentLoaded',function(){document.body.textContent='This page needs the files beside it. Extract the whole .zip file first, then open the page from the extracted folder.'})"></script>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&amp;family=Open+Sans:wght@400;600;700&amp;display=swap">
+<style>
+body{margin:0;background:#f8faff}
+a{color:#1d4ed8}a:hover{color:#0b2f8a}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #ffb81c;outline-offset:2px}
+.mv{transition:transform .75s cubic-bezier(.22,.8,.24,1),width .75s cubic-bezier(.22,.8,.24,1),height .75s cubic-bezier(.22,.8,.24,1),opacity .4s ease,background-color .5s ease,color .4s ease,border-radius .6s ease}
+.disc{animation:pop .7s cubic-bezier(.2,1.2,.4,1)}
+.ico{transition:transform .75s cubic-bezier(.22,.8,.24,1),opacity .3s ease}
+.tx{transition:opacity .35s ease}
+.ln{stroke-dasharray:1;transition:opacity .25s ease}
+.row:hover,.hit:hover{background:#edf4fd}
+.crumb:hover{text-decoration:underline}
+.trip:hover{background:#0b3a70}
+@keyframes pop{from{scale:.3}}
+@keyframes drawA{from{stroke-dashoffset:1}}
+@keyframes drawB{from{stroke-dashoffset:1}}
+@keyframes showA{0%,60%{opacity:0}}
+@keyframes showB{0%,60%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.mv,.ico,.tx,.ln{transition:none}.disc,.ln,.late{animation:none!important}}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #f8faff; color: #1f2a37; font-family: 'Open Sans', sans-serif; font-size: 15px; line-height: 1.5">
+
+<header style="background: #ffffff">
+<div style="max-width: 1312px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+<img src="./assets/fda7b20a6753500dc3e02d2c2fa47edc.png" alt="World Bank Group" style="width: 150px; height: 34px; object-fit: contain">
+<div style="font-size: 20px; letter-spacing: 0.01em; color: #00264d"><strong>WBG UNIFIED</strong> <span style="color: #1668a8">MARKETPLACE</span></div>
+<span style="border: 1px solid #15803d; background: #ecfdf3; color: #14532d; border-radius: 5px; padding: 1px 8px; font-size: 13px; font-weight: 700">BETA</span>
+<span style="margin-left: auto; background: #fff4d6; color: #6b4300; border-radius: 5px; padding: 3px 10px; font-size: 13px; font-weight: 600">Concept mockup for review</span>
+</div>
+</header>
+<nav aria-label="Main" style="background: #061426">
+<div style="max-width: 1312px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; align-items: center; column-gap: 32px; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; color: #dbe5f2">
+<span style="padding: 13px 0">WBG MARKETPLACE</span>
+<span style="padding: 13px 0">TAXONOMY</span>
+<a href="Marketplace.dc.html" aria-current="page" style="color: #ffffff; text-decoration: none; padding: 13px 0 10px; border-bottom: 3px solid #5bb8f5">ENTERPRISE DATA MODEL</a>
+<span style="padding: 13px 0">STANDARDS</span>
+<span style="padding: 13px 0">CHAT</span>
+<span style="padding: 13px 0">INTEGRATION</span>
+<span style="padding: 13px 0">ENGAGE</span>
+<span style="padding: 13px 0">HELP</span>
+</div>
+</nav>
+
+<main>
+<div style="background: #00264d; color: #ffffff">
+<div style="max-width: 1312px; margin: 0 auto; padding: 30px 24px 22px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 18px 40px">
+<div style="flex: 1 1 460px; max-width: 640px">
+<h1 style="margin: 0 0 6px; font-family: Figtree, sans-serif; font-weight: 700; font-size: 44px; line-height: 1.08; letter-spacing: -0.015em">Enterprise Data Model</h1>
+<p style="margin: 0; font-size: 17px; color: #d6e4f3">See how the Bank’s data fits together. Open a domain, choose a subdomain, then follow its connections.</p>
+</div>
+<div style="flex: 0 1 520px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px">
+<div style="position: relative; flex: 1 1 260px; z-index: 9">
+<label for="q" style="display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px">Find a domain or subdomain</label>
+<input id="q" type="search" autocomplete="off" value="{{ q }}" onChange="{{ onSearch }}" placeholder="Try “procurement”" style="box-sizing: border-box; width: 100%; height: 48px; padding: 0 16px; border: 0; border-radius: 8px; background: #ffffff; color: #1f2a37; font-size: 16px">
+<sc-if value="{{ searching }}" hint-placeholder-val="{{ false }}">
+<div aria-live="polite" style="position: absolute; left: 0; right: 0; top: 100%; margin-top: 6px; box-sizing: border-box; max-height: 330px; overflow: auto; background: #ffffff; color: #1f2a37; border-radius: 8px; padding: 6px; box-shadow: 0 14px 34px rgba(0, 12, 30, 0.4)">
+<sc-for list="{{ hits }}" as="h" hint-placeholder-count="3">
+<button type="button" class="hit" onClick="{{ h.go }}" style="display: block; width: 100%; min-height: 44px; padding: 7px 10px; border: 0; border-radius: 6px; background: transparent; color: #1f2a37; text-align: left; line-height: 1.35"><strong style="display: block; color: #00264d">{{ h.name }}</strong><span style="font-size: 13px; color: #44546a">{{ h.path }}</span></button>
+</sc-for>
+<sc-if value="{{ noHits }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 10px">No match. Try a broader word.</p></sc-if>
+</div>
+</sc-if>
+</div>
+<div role="group" aria-label="View" style="display: flex; padding: 4px; gap: 4px; border-radius: 8px; background: #0b3a70">
+<button type="button" onClick="{{ toMap }}" aria-pressed="{{ isMap }}" style="height: 44px; padding: 0 18px; border: 0; border-radius: 6px; font-weight: 600; background: {{ mapBg }}; color: {{ mapInk }}">Map</button>
+<button type="button" onClick="{{ toList }}" aria-pressed="{{ isList }}" style="height: 44px; padding: 0 18px; border: 0; border-radius: 6px; font-weight: 600; background: {{ listBg }}; color: {{ listInk }}">List</button>
+</div>
+</div>
+</div>
+
+<dl style="margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 8px 40px">
+<div style="display: flex; align-items: baseline; gap: 8px"><dt style="order: 2; color: #d6e4f3">domains</dt><dd style="margin: 0; font-family: Figtree, sans-serif; font-size: 28px; font-weight: 700; line-height: 1.2">9</dd></div>
+<div style="display: flex; align-items: baseline; gap: 8px"><dt style="order: 2; color: #d6e4f3">subdomains</dt><dd style="margin: 0; font-family: Figtree, sans-serif; font-size: 28px; font-weight: 700; line-height: 1.2">60</dd></div>
+<div style="display: flex; align-items: baseline; gap: 8px"><dt style="order: 2; color: #d6e4f3">entities</dt><dd style="margin: 0; font-family: Figtree, sans-serif; font-size: 28px; font-weight: 700; line-height: 1.2">293</dd></div>
+<div style="display: flex; align-items: baseline; gap: 8px"><dt style="order: 2; color: #d6e4f3">data elements</dt><dd style="margin: 0; font-family: Figtree, sans-serif; font-size: 28px; font-weight: 700; line-height: 1.2">2,541</dd></div>
+</dl>
+
+<div style="margin-top: 12px; min-height: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 15px">
+<sc-for list="{{ crumbs }}" as="c" hint-placeholder-count="1">
+<sc-if value="{{ c.sep }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="color: #9db7d3">›</span></sc-if>
+<sc-if value="{{ c.link }}" hint-placeholder-val="{{ false }}"><button type="button" class="crumb" onClick="{{ c.go }}" style="min-height: 44px; padding: 0 2px; border: 0; background: transparent; color: #9fd4fb; font-weight: 600">{{ c.name }}</button></sc-if>
+<sc-if value="{{ c.here }}" hint-placeholder-val="{{ true }}"><span style="font-weight: 600">{{ c.name }}</span></sc-if>
+</sc-for>
+<span aria-live="polite" style="color: #c3d5e8; margin-left: 8px">{{ status }}</span>
+</div>
+
+<div ref="{{ stageRef }}" style="width: 100%; scroll-margin-top: 64px">
+<sc-if value="{{ isMap }}" hint-placeholder-val="{{ true }}">
+<div style="position: relative; height: {{ stageH }}px">
+<div style="position: absolute; left: 0; top: 0; width: {{ W }}px; height: 680px; transform: scale({{ scale }}); transform-origin: 0 0">
+
+<svg aria-hidden="true" viewBox="0 0 {{ W }} 680" width="{{ W }}" height="680" style="position: absolute; left: 0; top: 0; z-index: {{ lineZ }}; fill: none; stroke-linecap: round; pointer-events: none">
+<sc-for list="{{ lines }}" as="l" hint-placeholder-count="12">
+<path class="ln" pathLength="1" d="{{ l.d }}" stroke="{{ l.color }}" stroke-width="{{ l.w }}" opacity="{{ l.op }}" style="animation: {{ draw }} 0.5s ease 0.35s backwards"></path>
+</sc-for>
+</svg>
+
+<sc-for list="{{ discs }}" as="d" hint-placeholder-count="9">
+<button type="button" class="mv disc" onClick="{{ d.go }}" onMouseEnter="{{ d.enter }}" onMouseLeave="{{ leave }}" onFocus="{{ d.enter }}" onBlur="{{ leave }}" aria-label="{{ d.aria }}" style="position: absolute; left: 0; top: 0; z-index: 1; width: {{ d.size }}px; height: {{ d.size }}px; transform: translate({{ d.x }}px, {{ d.y }}px); padding: 0; border: 0; border-radius: 50%; background: {{ d.tint }}; opacity: {{ d.op }}; display: flex; align-items: center; justify-content: center">
+<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" style="flex: none; transform: translateY({{ d.iy }}px); opacity: {{ d.iop }}; fill: none; stroke: #00264d; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round"><path d="{{ d.icon }}"></path></svg>
+</button>
+</sc-for>
+<sc-for list="{{ discs }}" as="d" hint-placeholder-count="9">
+<div aria-hidden="true" class="mv" style="position: absolute; left: 0; top: 0; z-index: 3; width: {{ d.lw }}px; height: 60px; transform: translate({{ d.lx }}px, {{ d.ly }}px); opacity: {{ d.lop }}; color: {{ d.ink }}; text-align: {{ d.align }}; display: flex; flex-direction: column; justify-content: center; font-family: Figtree, sans-serif; font-weight: 700; font-size: {{ d.fs }}px; line-height: 1.14; pointer-events: none"><span>{{ d.name }}</span><sc-if value="{{ d.showN }}" hint-placeholder-val="{{ true }}"><span style="margin-top: 4px; font-family: 'Open Sans', sans-serif; font-size: 13px; font-weight: 600">{{ d.n }} subdomains</span></sc-if></div>
+</sc-for>
+
+<sc-for list="{{ nodes }}" as="n" hint-placeholder-count="60">
+<button type="button" class="mv" onClick="{{ n.go }}" onMouseEnter="{{ n.enter }}" onMouseLeave="{{ leave }}" onFocus="{{ n.enter }}" onBlur="{{ leave }}" tabindex="{{ n.tab }}" aria-hidden="{{ n.hide }}" aria-label="{{ n.aria }}" style="position: absolute; left: 0; top: 0; z-index: {{ n.z }}; box-sizing: border-box; width: {{ n.w }}px; height: {{ n.h }}px; transform: translate({{ n.x }}px, {{ n.y }}px); padding: {{ n.pad }}; border: 0; border-radius: {{ n.rad }}px; background: {{ n.bg }}; opacity: {{ n.op }}; pointer-events: {{ n.pe }}; color: #00264d; overflow: hidden; display: flex; align-items: {{ n.ai }}; justify-content: center; text-align: center; font-size: {{ n.fs }}px; font-weight: 600; line-height: 1.22"><span class="tx" style="opacity: {{ n.top }}">{{ n.name }}<sc-if value="{{ n.showDom }}" hint-placeholder-val="{{ false }}"><span style="display: block; margin-top: 2px; font-size: 13px; font-weight: 400">{{ n.dom }}</span></sc-if></span></button>
+</sc-for>
+
+<sc-if value="{{ isDs }}" hint-placeholder-val="{{ false }}">
+<div class="late" style="position: absolute; left: {{ fx1 }}px; top: {{ fy }}px; z-index: 6; width: 204px; text-align: center; color: #00264d; font-weight: 700; animation: {{ show }} 0.9s ease">About the project</div>
+<div class="late" style="position: absolute; left: {{ fx2 }}px; top: {{ fy }}px; z-index: 6; width: 204px; text-align: center; color: #00264d; font-weight: 700; animation: {{ show }} 0.9s ease">Where it is</div>
+<sc-for list="{{ fields }}" as="f" hint-placeholder-count="9">
+<div class="late" style="position: absolute; left: {{ f.x }}px; top: {{ f.y }}px; z-index: 6; box-sizing: border-box; width: 204px; height: 46px; padding: 4px 12px; border-radius: 8px; background: #ffffff; color: #00264d; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 14px; font-weight: 600; line-height: 1.2; animation: {{ show }} 0.9s ease">{{ f.name }}</div>
+</sc-for>
+<div class="late" style="position: absolute; left: {{ fmore }}px; top: {{ fmoreY }}px; z-index: 6; width: 300px; text-align: center; color: #00264d; animation: {{ show }} 0.9s ease">and 79 more columns</div>
+</sc-if>
+<sc-if value="{{ isEnt }}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{ ents }}" as="e" hint-placeholder-count="6">
+<button type="button" class="late" onClick="{{ e.go }}" aria-pressed="{{ e.on }}" style="position: absolute; left: {{ e.x }}px; top: {{ e.y }}px; z-index: 6; box-sizing: border-box; width: 150px; height: 58px; padding: 6px 10px; border: 2px solid #00264d; border-radius: 10px; background: {{ e.bg }}; color: {{ e.ink }}; font-size: 15px; font-weight: 700; line-height: 1.2; animation: {{ show }} 0.9s ease">{{ e.name }}</button>
+</sc-for>
+<sc-for list="{{ verbs }}" as="v" hint-placeholder-count="6">
+<div class="late" style="position: absolute; left: {{ v.x }}px; top: {{ v.y }}px; z-index: 6; width: 110px; text-align: center; font-size: 13px; line-height: 18px; color: #00264d; animation: {{ show }} 0.9s ease"><span style="background: {{ entTint }}; padding: 1px 5px; border-radius: 4px">{{ v.t }}</span></div>
+</sc-for>
+</sc-if>
+
+<sc-if value="{{ hasPanel }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; right: 0; top: 0; z-index: 7; width: 352px; height: 680px"><aside aria-label="Details" style="box-sizing: border-box; height: 100%; overflow: auto; background: #ffffff; color: #1f2a37; border-radius: 12px; padding: 18px 22px 24px">
+<sc-if value="{{ p.trip }}" hint-placeholder-val="{{ false }}">
+<div style="margin-bottom: 14px; padding: 12px 14px; border-radius: 8px; background: #fff1cc; color: #4d3000">
+<strong style="display: block">{{ p.tripName }}</strong><span style="font-size: 14px">{{ p.tripStep }}</span>
+<div style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px"><button type="button" onClick="{{ p.next }}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 8px; background: #00264d; color: #ffffff; font-weight: 600; text-align: left; line-height: 1.25">{{ p.nextName }}</button></div>
+</div>
+</sc-if>
+<div style="font-size: 14px; color: #44546a">{{ p.kind }}</div>
+<h2 style="margin: 2px 0 10px; font-family: Figtree, sans-serif; font-size: 24px; line-height: 1.18; letter-spacing: -0.01em; color: #00264d">{{ p.name }}</h2>
+<sc-if value="{{ p.def }}" hint-placeholder-val="{{ false }}"><p style="margin: 0 0 12px">{{ p.def }}</p></sc-if>
+<dl style="margin: 0 0 18px; display: grid; grid-template-columns: 106px minmax(0, 1fr); gap: 7px 10px; font-size: 14px">
+<dt style="color: #44546a">Data owner</dt><dd style="margin: 0">[Name]</dd>
+<dt style="color: #44546a">Data steward</dt><dd style="margin: 0">[Name]</dd>
+<sc-if value="{{ p.sets }}" hint-placeholder-val="{{ true }}"><dt style="color: #44546a">Datasets</dt><dd style="margin: 0">{{ p.sets }}</dd></sc-if>
+<sc-if value="{{ p.isDs }}" hint-placeholder-val="{{ false }}"><dt style="color: #44546a">Size</dt><dd style="margin: 0">36.9K rows, 88 columns</dd><dt style="color: #44546a">Updated</dt><dd style="margin: 0">Daily</dd><dt style="color: #44546a">Source</dt><dd style="margin: 0">Operational Data Warehouse</dd><dt style="color: #44546a">Catalog group</dt><dd style="margin: 0">Lending Pipeline (Preparation)</dd></sc-if>
+</dl>
+<sc-if value="{{ p.canOpen }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ p.openEnt }}" style="margin: 0 0 20px; min-height: 46px; padding: 0 18px; border: 0; border-radius: 8px; background: #1d4ed8; color: #ffffff; font-weight: 600">{{ p.openName }}</button></sc-if>
+<h3 style="margin: 0 0 4px; font-size: 15px; color: #00264d">{{ p.listTitle }}</h3>
+<ul style="margin: 0; padding: 0; list-style: none">
+<sc-for list="{{ p.rows }}" as="r" hint-placeholder-count="5">
+<li style="border-top: 1px solid #dbe4ee">
+<sc-if value="{{ r.go }}" hint-placeholder-val="{{ true }}"><button type="button" class="row" onClick="{{ r.go }}" onMouseEnter="{{ r.enter }}" onMouseLeave="{{ leave }}" style="display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 10px; width: 100%; min-height: 48px; padding: 9px 4px; border: 0; background: {{ r.bg }}; color: #1f2a37; text-align: left; font-size: 14px; line-height: 1.35"><span aria-hidden="true" style="margin-top: 3px; width: 14px; height: 14px; border-radius: 50%; background: {{ r.tint }}; box-shadow: inset 0 0 0 1.5px #00264d"></span><span><strong style="display: block; color: #00264d">{{ r.name }}</strong>{{ r.note }}</span></button></sc-if>
+<sc-if value="{{ r.plain }}" hint-placeholder-val="{{ false }}"><div style="padding: 9px 4px; font-size: 14px; line-height: 1.35"><strong style="display: block; color: #00264d">{{ r.name }}</strong>{{ r.note }}</div></sc-if>
+</li>
+</sc-for>
+</ul>
+<sc-if value="{{ p.empty }}" hint-placeholder-val="{{ false }}"><p style="margin: 6px 0 0; font-size: 14px">No connections proposed yet. Ask the data steward what this subdomain shares.</p></sc-if>
+</aside>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isList }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap-reverse; justify-content: flex-end; align-items: flex-end; gap: 16px">
+<div style="flex: 999 1 560px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 14px">
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="9">
+<section style="background: #ffffff; color: #1f2a37; border-radius: 10px; overflow: hidden">
+<h2 style="margin: 0"><button type="button" onClick="{{ g.go }}" style="width: 100%; min-height: 50px; padding: 8px 14px; border: 0; background: {{ g.tint }}; color: #00264d; text-align: left; font-family: Figtree, sans-serif; font-size: 18px; font-weight: 700; line-height: 1.2">{{ g.name }}</button></h2>
+<ul style="margin: 0; padding: 6px; list-style: none"><sc-for list="{{ g.subs }}" as="s" hint-placeholder-count="6"><li><button type="button" class="row" onClick="{{ s.go }}" style="width: 100%; min-height: 44px; padding: 8px 9px; border: 0; border-radius: 6px; background: {{ s.bg }}; color: #1f2a37; text-align: left; font-size: 14px; line-height: 1.35">{{ s.name }}</button></li></sc-for></ul>
+</section>
+</sc-for>
+</div>
+<sc-if value="{{ hasPanel }}" hint-placeholder-val="{{ false }}"><div style="flex: 1 1 320px; min-width: 0; align-self: flex-end"><aside aria-label="Details" style="box-sizing: border-box; height: 100%; overflow: auto; background: #ffffff; color: #1f2a37; border-radius: 12px; padding: 18px 22px 24px">
+<sc-if value="{{ p.trip }}" hint-placeholder-val="{{ false }}">
+<div style="margin-bottom: 14px; padding: 12px 14px; border-radius: 8px; background: #fff1cc; color: #4d3000">
+<strong style="display: block">{{ p.tripName }}</strong><span style="font-size: 14px">{{ p.tripStep }}</span>
+<div style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px"><button type="button" onClick="{{ p.next }}" style="min-height: 44px; padding: 0 16px; border: 0; border-radius: 8px; background: #00264d; color: #ffffff; font-weight: 600; text-align: left; line-height: 1.25">{{ p.nextName }}</button></div>
+</div>
+</sc-if>
+<div style="font-size: 14px; color: #44546a">{{ p.kind }}</div>
+<h2 style="margin: 2px 0 10px; font-family: Figtree, sans-serif; font-size: 24px; line-height: 1.18; letter-spacing: -0.01em; color: #00264d">{{ p.name }}</h2>
+<sc-if value="{{ p.def }}" hint-placeholder-val="{{ false }}"><p style="margin: 0 0 12px">{{ p.def }}</p></sc-if>
+<dl style="margin: 0 0 18px; display: grid; grid-template-columns: 106px minmax(0, 1fr); gap: 7px 10px; font-size: 14px">
+<dt style="color: #44546a">Data owner</dt><dd style="margin: 0">[Name]</dd>
+<dt style="color: #44546a">Data steward</dt><dd style="margin: 0">[Name]</dd>
+<sc-if value="{{ p.sets }}" hint-placeholder-val="{{ true }}"><dt style="color: #44546a">Datasets</dt><dd style="margin: 0">{{ p.sets }}</dd></sc-if>
+<sc-if value="{{ p.isDs }}" hint-placeholder-val="{{ false }}"><dt style="color: #44546a">Size</dt><dd style="margin: 0">36.9K rows, 88 columns</dd><dt style="color: #44546a">Updated</dt><dd style="margin: 0">Daily</dd><dt style="color: #44546a">Source</dt><dd style="margin: 0">Operational Data Warehouse</dd><dt style="color: #44546a">Catalog group</dt><dd style="margin: 0">Lending Pipeline (Preparation)</dd></sc-if>
+</dl>
+<sc-if value="{{ p.canOpen }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ p.openEnt }}" style="margin: 0 0 20px; min-height: 46px; padding: 0 18px; border: 0; border-radius: 8px; background: #1d4ed8; color: #ffffff; font-weight: 600">{{ p.openName }}</button></sc-if>
+<h3 style="margin: 0 0 4px; font-size: 15px; color: #00264d">{{ p.listTitle }}</h3>
+<ul style="margin: 0; padding: 0; list-style: none">
+<sc-for list="{{ p.rows }}" as="r" hint-placeholder-count="5">
+<li style="border-top: 1px solid #dbe4ee">
+<sc-if value="{{ r.go }}" hint-placeholder-val="{{ true }}"><button type="button" class="row" onClick="{{ r.go }}" onMouseEnter="{{ r.enter }}" onMouseLeave="{{ leave }}" style="display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 10px; width: 100%; min-height: 48px; padding: 9px 4px; border: 0; background: {{ r.bg }}; color: #1f2a37; text-align: left; font-size: 14px; line-height: 1.35"><span aria-hidden="true" style="margin-top: 3px; width: 14px; height: 14px; border-radius: 50%; background: {{ r.tint }}; box-shadow: inset 0 0 0 1.5px #00264d"></span><span><strong style="display: block; color: #00264d">{{ r.name }}</strong>{{ r.note }}</span></button></sc-if>
+<sc-if value="{{ r.plain }}" hint-placeholder-val="{{ false }}"><div style="padding: 9px 4px; font-size: 14px; line-height: 1.35"><strong style="display: block; color: #00264d">{{ r.name }}</strong>{{ r.note }}</div></sc-if>
+</li>
+</sc-for>
+</ul>
+<sc-if value="{{ p.empty }}" hint-placeholder-val="{{ false }}"><p style="margin: 6px 0 0; font-size: 14px">No connections proposed yet. Ask the data steward what this subdomain shares.</p></sc-if>
+</aside>
+</div></sc-if>
+</div>
+</sc-if>
+</div>
+
+<p style="margin: 16px 0 0; font-size: 14px; color: #c3d5e8">Names, totals and domain descriptions come from Data Explorer. The connections are proposals for data stewards to confirm.</p>
+</div>
+</div>
+
+<section style="max-width: 1312px; margin: 0 auto; padding: 38px 24px 56px">
+<h2 style="margin: 0 0 4px; font-family: Figtree, sans-serif; font-size: 28px; line-height: 1.2; letter-spacing: -0.01em; color: #00264d">Follow the data through the Bank</h2>
+<p style="margin: 0 0 20px">Three guided routes. Start one and the map moves with you, step by step.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 18px">
+<sc-for list="{{ trips }}" as="t" hint-placeholder-count="3">
+<article style="background: #ffffff; border: 1px solid #cdd8e6; border-radius: 12px; padding: 20px 22px 22px; display: flex; flex-direction: column">
+<h3 style="margin: 0 0 12px; font-family: Figtree, sans-serif; font-size: 20px; line-height: 1.25; color: #00264d">{{ t.name }}</h3>
+<ol style="margin: 0 0 18px; padding: 0; list-style: none; flex: 1">
+<sc-for list="{{ t.steps }}" as="s" hint-placeholder-count="4">
+<li style="display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 12px; align-items: center; min-height: 48px"><span aria-hidden="true" style="width: 16px; height: 16px; border-radius: 50%; background: {{ s.tint }}; box-shadow: inset 0 0 0 2px #00264d"></span><span style="line-height: 1.3"><strong style="display: block; color: #00264d">{{ s.name }}</strong><span style="font-size: 13px; color: #44546a">{{ s.dom }}</span></span></li>
+</sc-for>
+</ol>
+<button type="button" class="trip" onClick="{{ t.go }}" style="align-self: flex-start; min-height: 46px; padding: 0 20px; border: 0; border-radius: 8px; background: #00264d; color: #ffffff; font-weight: 600">Start this route</button>
+</article>
+</sc-for>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1610}}'>
+const DOMAINS = [
+  { name: 'Reference Data', icon: 'M12 3l9 5-9 5-9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5', subs: ['Location', 'Operations', 'Partner Organizations', 'Internal Organization', 'Market Data and Financial Information'] },
+  { name: 'Budget', icon: 'M11 4a8.5 8.5 0 1 0 9 9h-9zM15 3v6h6a6 6 0 0 0-6-6z', subs: ['External Funds Administration and Servicing', 'Budget Accounting', 'Cost Accounting', 'Strategic Business Planning'] },
+  { name: 'Finance and Accounting', icon: 'M3 21h18M6 21V11M12 21V4M18 21v-7', subs: ['Financial Modeling and Valuation', 'Accounting, Payables and Receivables', 'Financial Controls', 'Financial Reporting', 'Fund Management', 'Travel Management', 'Pension Administration', 'Loans and Guarantees', 'Tax, Payroll', 'Trust Funds – Accounting and Administration', 'Financial Intermediary Funds – Accounting and Administration'] },
+  { name: 'Corporate', icon: 'M3 21h18M5 21V4h9v17M14 10h5v11M8 8h3M8 12h3M8 16h3', subs: ['Integrity and Sanctions', 'Corporate Secretariat', 'External and Corporate Relations', 'Independent Evaluation', 'Global Corporate', 'Health and Safety', 'Internal Audit', 'Legal', 'Internal Justice and Conflict Resolution', 'Information Technology', 'Corporate Strategy and Procurement'] },
+  { name: 'People and Culture', icon: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.3a3.5 3.5 0 0 1 0 6.4M18 14.4c2.2.8 3.5 2.8 3.5 5.6', subs: ['Attraction and On-boarding', 'Employee Development', 'Separation', 'Compensation and Benefits', 'Global Work Force Management', 'Global Mobility & Assignments'] },
+  { name: 'Risk', icon: 'M12 3l8 3v6c0 5-3.6 8-8 9-4.4-1-8-4-8-9V6zM12 8v5M12 16v.2', subs: ['Country Risk', 'Enterprise Risk', 'Operational Risk (includes Privacy)', 'Financial Risk', 'Risk Governance'] },
+  { name: 'Treasury', icon: 'M3 9l9-5 9 5zM5 9v9M10 9v9M14 9v9M19 9v9M3 20.5h18', subs: ['Asset Management and Advisory', 'Capital Markets and Investments', 'Banking Operations', 'Pension Investments and Operations'] },
+  { name: 'Operations', icon: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3.2 3 3.2 15 0 18M12 3c-3.2 3-3.2 15 0 18', subs: ['Country Engagement', 'Advisory Services and Analytics', 'Financing', 'Risk', 'Results', 'Financial Management', 'Operations Procurement', 'Environment and Social'] },
+  { name: 'Development Finance', icon: 'M3 17l6-6 4 4 8-8M15 7h6v6', subs: ['Trust Funds – Policy and Program Management', 'Financial Intermediary Funds – Policy and Program Management', 'IDA Replenishment and Funds Management', 'IBRD Capital Subscription and Corporate Finance', 'Direct Public Co-financing', 'Aid Architecture'] }
+];
+const TINT = ['#bfe5b3', '#c3c8ff', '#efc0e4', '#cfdae7', '#ffdc94', '#d8c0f7', '#a5e5da', '#ffbcc6', '#a3d1ff'];
+const LINKS = [
+  ['Operations/Country Engagement', 'Risk/Country Risk', 'Country risk informs the country program'],
+  ['Operations/Country Engagement', 'Reference Data/Location', 'Both use the same list of countries'],
+  ['Operations/Country Engagement', 'Operations/Financing', 'Country programs lead to financed projects'],
+  ['Operations/Country Engagement', 'Operations/Advisory Services and Analytics', 'Advice and analysis support the country program'],
+  ['Operations/Financing', 'Finance and Accounting/Loans and Guarantees', 'Approved financing becomes a loan or guarantee'],
+  ['Operations/Financing', 'Treasury/Capital Markets and Investments', 'Money raised in the markets supports lending'],
+  ['Operations/Financing', 'Operations/Operations Procurement', 'Financed projects buy goods, works and services'],
+  ['Operations/Financing', 'Operations/Results', 'Each project reports against its targets'],
+  ['Operations/Financing', 'Reference Data/Operations', 'Both use the same project codes'],
+  ['Operations/Financing', 'Development Finance/Direct Public Co-financing', 'Partners can finance the same project'],
+  ['Operations/Results', 'Corporate/Independent Evaluation', 'Evaluations check the reported results'],
+  ['Operations/Operations Procurement', 'Corporate/Integrity and Sanctions', 'Sanctioned firms cannot win contracts'],
+  ['Operations/Operations Procurement', 'Finance and Accounting/Accounting, Payables and Receivables', 'Signed contracts support payments'],
+  ['Operations/Operations Procurement', 'Corporate/Corporate Strategy and Procurement', 'Both keep supplier and contract data'],
+  ['Operations/Operations Procurement', 'Reference Data/Partner Organizations', 'Both refer to outside organizations'],
+  ['Operations/Financial Management', 'Finance and Accounting/Financial Controls', 'Both record financial controls'],
+  ['Operations/Risk', 'Risk/Enterprise Risk', 'Project risks feed the Bank-wide view'],
+  ['Operations/Risk', 'Operations/Environment and Social', 'Environmental and social issues raise project risk'],
+  ['Operations/Environment and Social', 'Corporate/Health and Safety', 'Both record safety incidents'],
+  ['Development Finance/Trust Funds – Policy and Program Management', 'Finance and Accounting/Trust Funds – Accounting and Administration', 'The same trust funds, managed and accounted for'],
+  ['Development Finance/Financial Intermediary Funds – Policy and Program Management', 'Finance and Accounting/Financial Intermediary Funds – Accounting and Administration', 'The same funds, managed and accounted for'],
+  ['Development Finance/Trust Funds – Policy and Program Management', 'Reference Data/Partner Organizations', 'Donors come from the list of partners'],
+  ['Finance and Accounting/Trust Funds – Accounting and Administration', 'Budget/External Funds Administration and Servicing', 'Both track money from outside funders'],
+  ['Development Finance/IDA Replenishment and Funds Management', 'Finance and Accounting/Fund Management', 'Donor pledges become managed funds'],
+  ['Development Finance/IBRD Capital Subscription and Corporate Finance', 'Treasury/Capital Markets and Investments', 'Capital supports borrowing in the markets'],
+  ['Development Finance/IBRD Capital Subscription and Corporate Finance', 'Corporate/Corporate Secretariat', 'Both keep member country records'],
+  ['Development Finance/Aid Architecture', 'Reference Data/Partner Organizations', 'Both describe development partners'],
+  ['Corporate/External and Corporate Relations', 'Reference Data/Partner Organizations', 'Both describe outside partners'],
+  ['Reference Data/Internal Organization', 'Budget/Budget Accounting', 'Budgets are held by unit'],
+  ['Reference Data/Internal Organization', 'People and Culture/Global Work Force Management', 'Staff belong to a unit'],
+  ['Reference Data/Market Data and Financial Information', 'Treasury/Capital Markets and Investments', 'Trades use market prices'],
+  ['Reference Data/Market Data and Financial Information', 'Risk/Financial Risk', 'Risk measures use market prices'],
+  ['Reference Data/Market Data and Financial Information', 'Finance and Accounting/Financial Modeling and Valuation', 'Valuations use market prices'],
+  ['Budget/Budget Accounting', 'Budget/Cost Accounting', 'Costs are compared with budgets'],
+  ['Budget/Cost Accounting', 'Finance and Accounting/Financial Reporting', 'Costs roll up into reports'],
+  ['Budget/Strategic Business Planning', 'Corporate/Corporate Strategy and Procurement', 'Plans follow the corporate strategy'],
+  ['Finance and Accounting/Travel Management', 'People and Culture/Global Mobility & Assignments', 'Assignments create travel'],
+  ['People and Culture/Attraction and On-boarding', 'People and Culture/Compensation and Benefits', 'A new hire gets a pay and benefits record'],
+  ['People and Culture/Attraction and On-boarding', 'People and Culture/Global Work Force Management', 'A new hire fills a position'],
+  ['People and Culture/Employee Development', 'People and Culture/Global Work Force Management', 'Skills support staffing plans'],
+  ['People and Culture/Compensation and Benefits', 'Finance and Accounting/Tax, Payroll', 'Pay terms drive payroll'],
+  ['Finance and Accounting/Tax, Payroll', 'Finance and Accounting/Pension Administration', 'Contributions come through payroll'],
+  ['People and Culture/Separation', 'Finance and Accounting/Pension Administration', 'Leaving the Bank can start a pension'],
+  ['Finance and Accounting/Pension Administration', 'Treasury/Pension Investments and Operations', 'Pensions are paid from invested funds'],
+  ['Finance and Accounting/Loans and Guarantees', 'Risk/Financial Risk', 'Loans carry credit risk'],
+  ['Finance and Accounting/Loans and Guarantees', 'Corporate/Legal', 'Each loan has a legal agreement'],
+  ['Risk/Country Risk', 'Risk/Enterprise Risk', 'Country risk is part of the Bank-wide view'],
+  ['Risk/Risk Governance', 'Risk/Enterprise Risk', 'Governance sets the limits'],
+  ['Risk/Enterprise Risk', 'Corporate/Internal Audit', 'Audits focus on the largest risks'],
+  ['Risk/Operational Risk (includes Privacy)', 'Corporate/Information Technology', 'Both track systems and privacy'],
+  ['Finance and Accounting/Financial Controls', 'Corporate/Internal Audit', 'Audits test the controls'],
+  ['Treasury/Banking Operations', 'Finance and Accounting/Accounting, Payables and Receivables', 'Payments go out through the banks'],
+  ['Treasury/Asset Management and Advisory', 'Finance and Accounting/Fund Management', 'Both look after invested funds']
+];
+const TRIPS = [
+  ['How does money reach a project?', ['Treasury/Capital Markets and Investments', 'Operations/Financing', 'Operations/Operations Procurement', 'Finance and Accounting/Accounting, Payables and Receivables']],
+  ['What happens to a new employee’s data?', ['People and Culture/Attraction and On-boarding', 'People and Culture/Compensation and Benefits', 'Finance and Accounting/Tax, Payroll', 'Finance and Accounting/Pension Administration']],
+  ['How does a risk get noticed?', ['Operations/Country Engagement', 'Risk/Country Risk', 'Risk/Enterprise Risk', 'Corporate/Internal Audit']]
+];
+const ENT = {
+  project: ['Project', 'An operation the Bank finances.', -150, -120, [['Project ID', 'Identifier'], ['Project name', 'Text'], ['Country', 'Links to Location'], ['Approval date', 'Date']]],
+  plan: ['Procurement plan', 'What a project intends to buy, and when.', 150, -120, [['Plan ID', 'Identifier'], ['Project ID', 'Links to Project'], ['Version', 'Number'], ['Approval date', 'Date']]],
+  activity: ['Procurement activity', 'One purchase listed in the plan.', 150, 0, [['Activity ID', 'Identifier'], ['Plan ID', 'Links to Procurement plan'], ['Category', 'Goods, works or services'], ['Selection method', 'Code'], ['Estimated cost', 'Amount']]],
+  bid: ['Bid', 'An offer a supplier makes for one activity.', 150, 120, [['Bid ID', 'Identifier'], ['Activity ID', 'Links to Procurement activity'], ['Supplier ID', 'Links to Supplier'], ['Bid price', 'Amount'], ['Outcome', 'Won, lost or rejected']]],
+  contract: ['Contract', 'The signed agreement with the winning supplier.', -150, 120, [['Contract ID', 'Identifier'], ['Bid ID', 'Links to Bid'], ['Supplier ID', 'Links to Supplier'], ['Signing date', 'Date'], ['Contract amount', 'Amount']]],
+  supplier: ['Supplier', 'A firm or person that bids for or wins contracts.', 0, 236, [['Supplier ID', 'Identifier'], ['Supplier name', 'Text'], ['Country', 'Links to Location']]]
+};
+const EL = [['project', 'plan', 'has'], ['plan', 'activity', 'lists'], ['activity', 'bid', 'receives'], ['bid', 'contract', 'if it wins'], ['bid', 'supplier', 'sent by'], ['contract', 'supplier', 'awarded to']];
+const HOME = [[430, 552], [868, 548], [930, 196], [172, 456], [190, 142], [1168, 470], [1194, 160], [640, 338], [446, 142]];
+const RAD = { 4: 90, 5: 97, 6: 104, 8: 120, 11: 136 };
+const ABOUT = {
+  'Budget': 'Resource management is the process of planning, organizing, and controlling the use of resources to…',
+  'Corporate': 'Corporate and administrative functions including budgeting, human resources and corporate secretariat.',
+  'Development Finance': 'Development finance refers to the provision of financial resources, services, and support for promoting…',
+  'Finance and Accounting': 'Finance covers the various funds in the form of credit, loans or invested capital to those economic entities th…',
+  'Operations': 'The Operations domain covers every major area of development in member countries and includes…',
+  'People and Culture': 'Human capital is the collective knowledge, skills, and abilities of a workforce. It is an intangible asset that ca…',
+  'Reference Data': 'Reference data is a data used to define and classify other data. A set of static, semi-static data that is…',
+  'Risk': 'Country Partnership Framework (CPF) systematically evaluates risks and identifies any relevant high or…',
+  'Treasury': 'The primary function of the treasury department is to ensure the organization or government has the…'
+};
+const FIELDS = [['Project ID', 'Project Legal Name', 'Project Short Name', 'Project Development Objective Description', 'Project Status Name'], ['Region Name', 'Region Code', 'WBG Country Code', 'Country Name']];
+const LABW = [104, 52, 88, 80, 126, 34, 64, 84, 98];
+const SUBS = [];
+DOMAINS.forEach((d, di) => d.subs.forEach((name, si) => SUBS.push({ name, di, si, key: d.name + '/' + name })));
+const IDX = {}; SUBS.forEach((s, i) => { IDX[s.key] = i; });
+const L = LINKS.map(([a, b, why]) => ({ a: IDX[a], b: IDX[b], why }));
+const near = (i) => L.filter((l) => l.a === i || l.b === i).map((l) => ({ i: l.a === i ? l.b : l.a, why: l.why }));
+const DSET = IDX['Operations/Financing'];
+const OPENS = IDX['Operations/Operations Procurement'];
+const num = (n) => Math.round(n * 10) / 10;
+const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { W: 1264, view: 'map', d: null, s: null, ent: null, trip: null, hov: null, q: '', seq: 0 };
+    this.stage = null;
+    this.stageRef = (n) => { this.stage = n; };
+  }
+  componentDidMount() {
+    if (!this.stage || typeof ResizeObserver === 'undefined') return;
+    this.ro = new ResizeObserver(() => { const w = this.stage ? this.stage.offsetWidth : 0; if (w && w !== this.state.W) this.setState({ W: w }); });
+    this.ro.observe(this.stage);
+  }
+  componentWillUnmount() { if (this.ro) this.ro.disconnect(); }
+  go(o) { this.setState({ d: null, s: null, ent: null, trip: null, hov: null, q: '', seq: this.state.seq + 1, ...o }); }
+  goSub(i, o) { this.go({ d: SUBS[i].di, s: i, ...o }); }
+  goTrip(t, k) { this.goSub(IDX[TRIPS[t][1][k]], { trip: [t, k] }); if (k === 0 && this.stage) { const still = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches; this.stage.scrollIntoView({ block: 'start', behavior: still ? 'auto' : 'smooth' }); } }
+  renderVals() {
+    const st = this.state, compact = st.W < 960, list = st.view === 'list' || compact;
+    const scale = Math.min(1, st.W / 1230), W = Math.round(st.W / scale);
+    const lvl = st.ent ? 3 : st.s !== null ? 2 : st.d !== null ? 1 : 0;
+    const free = W - 368, cx = 208 + (free - 208) / 2, cy = 340, R = 322;
+    const hov = st.hov, over = (h) => () => { if (this.state.hov !== h) this.setState({ hov: h }); };
+    const sx = W / 1312;
+    const slot = (i) => [34, 40 + i * 75];
+    const dp = DOMAINS.map((d, i) => {
+      if (lvl === 0) return [HOME[i][0] * sx, HOME[i][1], RAD[d.subs.length]];
+      if (lvl === 1 && i === st.d) return [cx, cy, R];
+      return [...slot(i), 28];
+    });
+    const linked = lvl === 2 ? near(st.s) : [], isDs = st.ent === 'ds';
+    const m = linked.length, rc = m === 7 ? 118 : 104, rp = m === 7 ? 88 : 104, ring = rc + rp + 4;
+    const pos = SUBS.map((s, i) => {
+      const [x, y, r] = dp[s.di], n = DOMAINS[s.di].subs.length;
+      if (lvl === 0) { const a = (-90 + s.si * 360 / n) * Math.PI / 180; return { k: 'dot', x: x + (r - 14) * Math.cos(a), y: y + (r - 14) * Math.sin(a), w: 13, h: 13 }; }
+      if (lvl === 1 && s.di === st.d) {
+        const rows = Math.ceil(n / 2), row = Math.floor(s.si / 2), last = n % 2 && s.si === n - 1;
+        return { k: 'pill', x: x + (last ? 0 : (s.si % 2 ? 123 : -123)), y: y + 26 + (row - (rows - 1) / 2) * 58, w: 236, h: 50 };
+      }
+      if (lvl === 2 && i === st.s) return { k: 'hub', x: cx, y: cy, w: rc * 2, h: rc * 2 };
+      if (lvl === 3 && i === st.s) return { k: 'open', x: cx, y: cy, w: R * 2, h: R * 2 };
+      const o = linked.findIndex((l) => l.i === i);
+      if (o >= 0) { const a = ((m < 3 ? 0 : -90) + o * 360 / m) * Math.PI / 180; return { k: 'orbit', x: cx + ring * Math.cos(a), y: cy + ring * Math.sin(a), w: rp * 2, h: rp * 2 }; }
+      return { k: 'off', x, y, w: 10, h: 10 };
+    });
+    const nodes = SUBS.map((s, i) => {
+      const p = pos[i], k = p.k, off = k === 'off', dot = k === 'dot', live = k === 'pill' || k === 'orbit';
+      return { name: k === 'open' && isDs ? 'Lending Projects' : s.name, dom: DOMAINS[s.di].name, showDom: k === 'orbit', aria: s.name + ', ' + DOMAINS[s.di].name, x: num(p.x - p.w / 2), y: num(p.y - p.h / 2), w: p.w, h: p.h,
+        rad: k === 'pill' ? 25 : k === 'orbit' ? rp : p.w / 2, pad: k === 'open' ? '44px 180px 0' : k === 'hub' ? '18px' : k === 'orbit' ? '10px 20px' : live ? '4px 14px' : '0', ai: k === 'open' ? 'flex-start' : 'center',
+        bg: dot ? '#00264d' : k === 'pill' ? (hov === 's' + i ? '#ffe3a1' : '#ffffff') : k === 'orbit' && hov === 's' + i ? '#ffe3a1' : TINT[s.di],
+        op: off ? 0 : 1, top: dot || off ? 0 : 1, fs: k === 'hub' ? 18 : k === 'open' ? 20 : k === 'orbit' && m < 7 ? 15 : 14, z: k === 'open' || k === 'hub' ? 4 : 5, pe: live ? 'auto' : 'none', tab: live ? '0' : '-1', hide: live ? 'false' : 'true',
+        go: () => this.goSub(i), enter: over('s' + i) };
+    });
+    const discs = DOMAINS.map((d, i) => {
+      const [x, y, r] = dp[i], big = lvl === 1 && i === st.d, home = lvl === 0, n = d.subs.length;
+      const pal = hov && hov[0] === 'd' && home && hov !== 'd' + i && !L.some((l) => { const a = SUBS[l.a].di, b = SUBS[l.b].di, h = +hov.slice(1); return (a === h && b === i) || (b === h && a === i); });
+      const mini = !home && !big, lw = home ? r * 2 - (r > 130 ? 100 : 52) : big ? 380 : 138;
+      return { name: d.name, n, icon: d.icon, tint: TINT[i], aria: d.name + ', ' + n + ' subdomains', size: r * 2, x: num(x - r), y: num(y - r), op: pal ? 0.35 : 1,
+        iy: home ? -r * 0.46 : 0, iop: big ? 0 : 1, lw, lx: num(home ? x - lw / 2 : big ? x - lw / 2 : x + 38), ly: num(home ? y - 14 : big ? y - 262 : y - 30), lop: pal ? 0.35 : 1,
+        ink: mini ? '#ffffff' : '#00264d', align: mini ? 'left' : 'center', fs: home ? (r > 100 ? 19 : 17) : big ? 27 : 15, showN: home,
+        go: () => { if (!big) this.go({ d: i }); }, enter: over('d' + i) };
+    });
+    const lines = [], hot = '#ffb81c', cool = '#6f9ccc';
+    if (lvl === 0) {
+      const c = {};
+      L.forEach((l) => { const a = SUBS[l.a].di, b = SUBS[l.b].di; if (a !== b) { const k = Math.min(a, b) + '-' + Math.max(a, b); c[k] = (c[k] || 0) + 1; } });
+      Object.keys(c).forEach((k) => {
+        const [a, b] = k.split('-').map(Number), [x1, y1] = dp[a], [x2, y2] = dp[b], on = hov === 'd' + a || hov === 'd' + b, dom = hov && hov[0] === 'd';
+        const mx = (x1 + x2) / 2 - (y2 - y1) * 0.13, my = (y1 + y2) / 2 + (x2 - x1) * 0.13;
+        lines.push({ d: 'M' + num(x1) + ' ' + num(y1) + 'Q' + num(mx) + ' ' + num(my) + ' ' + num(x2) + ' ' + num(y2), w: 1.5 + c[k] * 1.6, color: on ? hot : cool, op: dom ? (on ? 1 : 0.12) : 0.6 });
+      });
+    } else if (lvl === 1) {
+      L.forEach((l) => {
+        const A = SUBS[l.a].di === st.d, B = SUBS[l.b].di === st.d;
+        if (A === B) return;
+        const me = A ? l.a : l.b, ot = SUBS[A ? l.b : l.a].di, [x1, y1] = dp[ot], p = pos[me], on = hov === 's' + me || hov === 'd' + ot, x0 = x1 + 44 + LABW[ot], x2 = p.x - p.w / 2 + 4;
+        lines.push({ d: 'M' + num(x0) + ' ' + y1 + 'C' + num(x0 + 90) + ' ' + y1 + ' ' + num(x2 - 90) + ' ' + num(p.y) + ' ' + num(x2) + ' ' + num(p.y), w: on ? 3.5 : 2, color: on ? hot : cool, op: hov ? (on ? 1 : 0.15) : 0.6 });
+      });
+    } else if (lvl === 2) {
+    } else if (!isDs) {
+      EL.forEach(([a, b]) => { const A = ENT[a], B = ENT[b], on = st.ent === a || st.ent === b; lines.push({ d: 'M' + num(cx + A[2]) + ' ' + (cy + A[3]) + 'L' + num(cx + B[2]) + ' ' + (cy + B[3]), w: on ? 4 : 2, color: on ? '#a02f4c' : '#00264d', op: 1 }); });
+    }
+    const row = (i, note) => ({ name: SUBS[i].name, note, tint: TINT[SUBS[i].di], bg: hov === 's' + i ? '#fff1cc' : 'transparent', go: () => this.goSub(i), enter: over('s' + i) });
+    let p = {}, status = '';
+    const inner = st.d !== null ? SUBS.map((s, i) => i).filter((i) => SUBS[i].di === st.d) : [];
+    if (lvl === 0) status = list ? 'Select a domain or subdomain.' : 'Point at a circle to see what it connects to. Select it to go inside.';
+    if (lvl === 1) {
+      const c = {};
+      L.forEach((l) => { const a = SUBS[l.a].di, b = SUBS[l.b].di; if (a !== b && (a === st.d || b === st.d)) { const o = a === st.d ? b : a; c[o] = (c[o] || 0) + 1; } });
+      const ks = Object.keys(c).map(Number).sort((a, b) => c[b] - c[a]);
+      p = { kind: 'Domain, ' + inner.length + ' subdomains', name: DOMAINS[st.d].name, def: ABOUT[DOMAINS[st.d].name], sets: '[#] in the Marketplace', listTitle: 'Connected domains', empty: !ks.length,
+        rows: ks.map((o) => ({ name: DOMAINS[o].name, note: plural(c[o], 'connection'), tint: TINT[o], bg: hov === 'd' + o ? '#fff1cc' : 'transparent', go: () => this.go({ d: o }), enter: over('d' + o) })) };
+    }
+    if (lvl === 2) {
+      const n = near(st.s);
+      p = { kind: 'Subdomain of ' + DOMAINS[st.d].name, name: SUBS[st.s].name, def: '[Approved definition]', sets: st.s === DSET ? 'Lending Projects and [#] more' : '[#] in the Marketplace', listTitle: n.length ? 'Connected to' : 'Connections', empty: !n.length, canOpen: st.s === OPENS || st.s === DSET, openName: st.s === DSET ? 'Open Lending Projects' : 'See sample entities', openEnt: () => this.go({ d: st.d, s: st.s, ent: st.s === DSET ? 'ds' : 'contract' }), rows: n.map((l) => row(l.i, l.why)) };
+      if (st.trip) {
+        const [t, k] = st.trip, T = TRIPS[t], end = k === T[1].length - 1;
+        Object.assign(p, { trip: true, tripName: T[0], tripStep: 'Step ' + (k + 1) + ' of ' + T[1].length, nextName: end ? 'Finish and see the whole map' : 'Next: ' + SUBS[IDX[T[1][k + 1]]].name, next: () => (end ? this.go({}) : this.goTrip(t, k + 1)) });
+      }
+    }
+    if (lvl === 3 && isDs) {
+      p = { kind: 'Official dataset', name: 'Lending Projects', def: 'Lending projects with core attributes, including key dates, statuses, cost center and reporting indicators.', isDs: true, listTitle: 'Connected to', rows: [row(IDX['Reference Data/Location'], 'Region and country fields use the same list of places')] };
+      status = 'Real dataset details from Data Explorer.';
+    } else if (lvl === 3) {
+      const e = ENT[st.ent];
+      p = { kind: 'Sample entity in ' + SUBS[st.s].name, name: e[0], def: e[1], listTitle: 'Data elements', rows: e[4].map(([name, note]) => ({ name, note, plain: true })) };
+      status = 'Sample content, to be replaced with the approved entities.';
+    }
+    const crumbs = [{ name: 'All domains', go: () => this.go({}) }];
+    if (lvl > 0) crumbs.push({ name: DOMAINS[st.d].name, go: () => this.go({ d: st.d }) });
+    if (lvl > 1) crumbs.push({ name: SUBS[st.s].name, go: () => this.goSub(st.s) });
+    if (lvl > 2) crumbs.push({ name: isDs ? 'Lending Projects' : 'Entities' });
+    crumbs.forEach((c, i) => { c.sep = i > 0; c.here = i === crumbs.length - 1; c.link = !c.here; });
+    const q = st.q.trim().toLowerCase(), hits = [];
+    if (q) {
+      DOMAINS.forEach((d, i) => { if (d.name.toLowerCase().includes(q)) hits.push({ name: d.name, path: 'Domain', go: () => this.go({ d: i }) }); });
+      SUBS.forEach((s, i) => { if (s.name.toLowerCase().includes(q)) hits.push({ name: s.name, path: 'Subdomain of ' + DOMAINS[s.di].name, go: () => this.goSub(i) }); });
+    }
+    const alt = st.seq % 2 ? 'B' : 'A', on = '#ffffff', offc = 'transparent';
+    return {
+      W, scale, stageH: Math.round(680 * scale), stageRef: this.stageRef, isMap: !list, isList: list, toMap: () => this.setState({ view: 'map' }), toList: () => this.setState({ view: 'list' }),
+      mapBg: list ? offc : on, mapInk: list ? '#ffffff' : '#00264d', listBg: list ? on : offc, listInk: list ? '#00264d' : '#ffffff',
+      q: st.q, onSearch: (e) => this.setState({ q: e.target.value }), searching: !!q, hits, noHits: !!q && !hits.length,
+      crumbs, status, leave: () => { if (this.state.hov) this.setState({ hov: null }); }, lines, lineZ: lvl === 0 ? 0 : lvl === 3 ? 5 : 2, draw: 'draw' + alt, show: 'show' + alt, discs, nodes,
+      isDs: lvl === 3 && isDs, fields: [].concat(...FIELDS.map((c, i) => c.map((name, k) => ({ name, x: num(cx + (i ? 112 : -112) - 102), y: cy - 142 + k * 54 })))), fx1: num(cx - 214), fx2: num(cx + 10), fy: cy - 178, fmore: num(cx - 150), fmoreY: cy + 158,
+      isEnt: lvl === 3 && !isDs, entTint: TINT[7], ents: Object.keys(ENT).map((k) => { const e = ENT[k], sel = st.ent === k; return { name: e[0], x: num(cx + e[2] - 75), y: cy + e[3] - 29, on: sel, bg: sel ? '#00264d' : '#ffffff', ink: sel ? '#ffffff' : '#00264d', go: () => this.setState({ ent: k }) }; }),
+      verbs: EL.map(([a, b, t]) => ({ t, x: num(cx + (ENT[a][2] + ENT[b][2]) / 2 - 55), y: cy + (ENT[a][3] + ENT[b][3]) / 2 - 9 })),
+      hasPanel: lvl > 0, p,
+      groups: list ? DOMAINS.map((d, i) => ({ name: d.name, tint: TINT[i], go: () => this.go({ d: i }), subs: SUBS.map((s, k) => ({ ...s, k })).filter((s) => s.di === i).map((s) => ({ name: s.name, bg: st.s === s.k ? '#ffe3a1' : 'transparent', go: () => this.goSub(s.k) })) })) : [],
+      trips: TRIPS.map(([name, keys], t) => ({ name, go: () => this.goTrip(t, 0), steps: keys.map((k) => ({ name: SUBS[IDX[k]].name, dom: DOMAINS[SUBS[IDX[k]].di].name, tint: TINT[SUBS[IDX[k]].di] })) }))
+    };
+  }
+}
+
+</script>
+</body>
+</html>
